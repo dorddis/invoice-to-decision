@@ -1,0 +1,122 @@
+[
+  {
+    "id": "V-101",
+    "name": "Brightwell Packaging Co.",
+    "taxId": "00-1840221",
+    "bankAccount": "0000417722",
+    "routing": "000000101",
+    "phone": "(937) 555-0142",
+    "email": "billing@brightwell-packaging.example",
+    "contact": "Dana Whitlock",
+    "termsDays": 30,
+    "status": "approved"
+  },
+  {
+    "id": "V-102",
+    "name": "Carrow & Finch Cleaning Services",
+    "taxId": "00-2716054",
+    "bankAccount": "0000885310",
+    "routing": "000000102",
+    "phone": "(937) 555-0118",
+    "email": "accounts@carrowfinch.example",
+    "contact": "Ines Carrow",
+    "termsDays": 15,
+    "status": "approved"
+  },
+  {
+    "id": "V-103",
+    "name": "Tessaly Freight Lines",
+    "taxId": "00-3391780",
+    "bankAccount": "0000220946",
+    "routing": "000000103",
+    "phone": "(614) 555-0171",
+    "email": "invoices@tessalyfreight.example",
+    "contact": "Mark Tessaly",
+    "termsDays": 30,
+    "status": "approved"
+  },
+  {
+    "id": "V-104",
+    "name": "Quillon Industrial Supply",
+    "taxId": "00-4058812",
+    "bankAccount": "0000671150",
+    "routing": "000000104",
+    "phone": "(513) 555-0126",
+    "email": "ar@quillonsupply.example",
+    "contact": "Renee Quist",
+    "termsDays": 45,
+    "status": "approved"
+  },
+  {
+    "id": "V-105",
+    "name": "Marlowe Print House",
+    "taxId": "00-5127349",
+    "bankAccount": "0000903318",
+    "routing": "000000105",
+    "phone": "(937) 555-0189",
+    "email": "accounts@marloweprint.example",
+    "contact": "Theo Marlowe",
+    "termsDays": 30,
+    "status": "approved"
+  },
+  {
+    "id": "V-106",
+    "name": "Odette Refrigeration",
+    "taxId": "00-6640915",
+    "bankAccount": "0000138864",
+    "routing": "000000106",
+    "phone": "(614) 555-0133",
+    "email": "office@odetterefrigeration.example",
+    "contact": "Lena Odette",
+    "termsDays": 30,
+    "status": "approved"
+  },
+  {
+    "id": "V-107",
+    "name": "Pemberton Lab Services",
+    "taxId": "00-7203368",
+    "bankAccount": "0000554027",
+    "routing": "000000107",
+    "phone": "(513) 555-0154",
+    "email": "billing@pembertonlab.example",
+    "contact": "Dr. Amit Rao",
+    "termsDays": 30,
+    "status": "approved"
+  },
+  {
+    "id": "V-108",
+    "name": "Havisham Uniform & Linen",
+    "taxId": "00-8315577",
+    "bankAccount": "0000762493",
+    "routing": "000000108",
+    "phone": "(937) 555-0105",
+    "email": "ar@havishamlinen.example",
+    "contact": "Grace Havisham",
+    "termsDays": 30,
+    "status": "approved"
+  },
+  {
+    "id": "V-109",
+    "name": "Ostrander Pest Control",
+    "taxId": "00-9471206",
+    "bankAccount": "0000319085",
+    "routing": "000000109",
+    "phone": "(614) 555-0160",
+    "email": "office@ostranderpest.example",
+    "contact": "Bill Ostrander",
+    "termsDays": 15,
+    "status": "approved"
+  },
+  {
+    "id": "V-110",
+    "name": "Kestrel Data Systems",
+    "taxId": "00-1052934",
+    "bankAccount": "0000846671",
+    "routing": "000000110",
+    "phone": "(513) 555-0177",
+    "email": "finance@kestreldata.example",
+    "contact": "Joy Kestrel",
+    "termsDays": 30,
+    "status": "inactive"
+  }
+]

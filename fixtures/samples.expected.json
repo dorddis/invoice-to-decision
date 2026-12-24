@@ -1,0 +1,195 @@
+[
+  {
+    "file": "brightwell-BP-88231.pdf",
+    "expect": "approved",
+    "reason": "allClear",
+    "truth": {
+      "vendorId": "V-101",
+      "taxId": "00-1840221",
+      "invoiceNumber": "BP-88231",
+      "poNumber": "PO-20417",
+      "subtotal": "2414.00",
+      "tax": "175.02",
+      "total": "2589.02",
+      "bankAccount": "0000417722",
+      "lines": 3,
+      "source": "text"
+    }
+  },
+  {
+    "file": "tessaly-TFL-1204-scan.pdf",
+    "expect": "hold",
+    "reason": "poNotPrinted",
+    "truth": {
+      "vendorId": "V-103",
+      "taxId": "00-3391780",
+      "invoiceNumber": "TFL-1204",
+      "invoiceDate": "2026-12-18",
+      "poNumber": null,
+      "total": "2910.00",
+      "bankAccount": "0000220946",
+      "lines": 6,
+      "source": "scan"
+    }
+  },
+  {
+    "file": "quillon-QIS-30702.pdf",
+    "expect": "hold",
+    "reason": "overBalance",
+    "truth": {
+      "vendorId": "V-104",
+      "taxId": "00-4058812",
+      "invoiceNumber": "QIS-30702",
+      "poNumber": "PO-20396",
+      "subtotal": "2380.00",
+      "tax": "172.55",
+      "total": "2552.55",
+      "bankAccount": "0000671150",
+      "lines": 2,
+      "source": "text"
+    }
+  },
+  {
+    "file": "odette-OR-7768.pdf",
+    "expect": "hold",
+    "reason": "possibleDuplicate",
+    "truth": {
+      "vendorId": "V-106",
+      "taxId": "00-6640915",
+      "invoiceNumber": "OR-7768",
+      "poNumber": "PO-20409",
+      "total": "1875.00",
+      "bankAccount": "0000138864",
+      "lines": 1,
+      "source": "text"
+    }
+  },
+  {
+    "file": "marlowe-MPH-4467.pdf",
+    "expect": "hold",
+    "reason": "bankChanged",
+    "truth": {
+      "vendorId": "V-105",
+      "taxId": "00-5127349",
+      "invoiceNumber": "MPH-4467",
+      "invoiceDate": "2026-12-17",
+      "poNumber": "PO-20402",
+      "subtotal": "3260.00",
+      "tax": "236.35",
+      "total": "3496.35",
+      "bankAccount": "0000245599",
+      "lines": 2,
+      "source": "text"
+    }
+  },
+  {
+    "file": "carrow-CF-2026-12.pdf",
+    "expect": "approved",
+    "reason": "allClear",
+    "truth": {
+      "vendorId": "V-102",
+      "taxId": "00-2716054",
+      "invoiceNumber": "CF-2026-12",
+      "invoiceDate": "2026-12-23",
+      "poNumber": "PO-20388",
+      "period": "2026-12",
+      "tax": "105.13",
+      "total": "1555.13",
+      "bankAccount": "0000885310",
+      "source": "text"
+    }
+  },
+  {
+    "file": "brightwell-BP-88240-scan.pdf",
+    "expect": "approved",
+    "reason": "allClear",
+    "truth": {
+      "vendorId": "V-101",
+      "taxId": "00-1840221",
+      "invoiceNumber": "BP-88240",
+      "poNumber": "PO-20433",
+      "subtotal": "1317.80",
+      "tax": "95.54",
+      "total": "1413.34",
+      "bankAccount": "0000417722",
+      "lines": 2,
+      "source": "scan"
+    }
+  },
+  {
+    "file": "quillon-QIS-30711-two-pages.pdf",
+    "expect": "approved",
+    "reason": "allClear",
+    "truth": {
+      "vendorId": "V-104",
+      "taxId": "00-4058812",
+      "invoiceNumber": "QIS-30711",
+      "poNumber": "PO-20440",
+      "subtotal": "3354.85",
+      "tax": "243.23",
+      "total": "3598.08",
+      "bankAccount": "0000671150",
+      "lines": 24,
+      "source": "text"
+    }
+  },
+  {
+    "file": "quillon-QIS-30715-price.pdf",
+    "expect": "hold",
+    "reason": "priceHigher",
+    "truth": {
+      "vendorId": "V-104",
+      "taxId": "00-4058812",
+      "invoiceNumber": "QIS-30715",
+      "poNumber": "PO-20442",
+      "subtotal": "953.00",
+      "tax": "69.09",
+      "total": "1022.09",
+      "bankAccount": "0000671150",
+      "lines": 3,
+      "source": "text"
+    }
+  },
+  {
+    "file": "odette-no-number.pdf",
+    "expect": "hold",
+    "reason": "missing",
+    "truth": {
+      "vendorId": "V-106",
+      "taxId": "00-6640915",
+      "invoiceNumber": null,
+      "invoiceDate": null,
+      "poNumber": "PO-20436",
+      "total": "940.00",
+      "bankAccount": "0000138864",
+      "lines": 1,
+      "source": "text"
+    }
+  },
+  {
+    "file": "larkspur-LOI-0093.pdf",
+    "expect": "hold",
+    "reason": "vendorUnknown",
+    "truth": {
+      "vendorId": null,
+      "taxId": "00-2283746",
+      "invoiceNumber": "LOI-0093",
+      "invoiceDate": "2026-12-16",
+      "poNumber": "PO-20417",
+      "subtotal": "1620.00",
+      "tax": "117.45",
+      "total": "1737.45",
+      "bankAccount": "0000991122",
+      "lines": 1,
+      "source": "text"
+    }
+  },
+  {
+    "file": "marlowe-statement.pdf",
+    "expect": "refused",
+    "reason": "notInvoice",
+    "truth": {
+      "source": "text"
+    }
+  }
+]
