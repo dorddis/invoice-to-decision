@@ -1,0 +1,7 @@
+node_modules/
+dist/
+public/engines/
+test-results/
+.DS_Store
+.vercel/
+*.local
