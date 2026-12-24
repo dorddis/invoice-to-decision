@@ -41,7 +41,7 @@ function toField(c: Candidate, sure = true): Field {
 type Reader = (words: Word[]) => { value: string; count: number } | null;
 
 const readNumber: Reader = (words) => {
-  const clean = (t: string) => t.replace(/^[#:.]+|[.,;:]+$/g, '');
+  const clean = (t: string) => t.replace(/^[#:.(]+|[.,;:)]+$/g, '');
   const first = clean(words[0]?.text ?? '');
   if (!first || words[0]!.text.endsWith(':')) return null;
   if (parseDate(words.slice(0, 3).map((w) => w.text).join(' '))) return null;
@@ -102,6 +102,7 @@ const strongest = (list: Candidate[]) => list.reduce<Candidate | null>((best, c)
 const NUMBER_LABELS: [RegExp, number][] = [
   [/(?<![-\w])(tax )?(invoice|inv|bill|document)\.? ?(number|no\b\.?|num\b\.?|nbr\b\.?|#|id\b|ref\b\.?|reference)( ?#)?/i, 3],
   [/(?<![-\w])invoice\b(?! (date|total|amount|to|period))/i, 2],
+  [/(?<![-\w])pro (number|no\b\.?|#)/i, 2],
   [/^(no\.|number:|no:|#|ref(erence)?:)/i, 1],
 ];
 
@@ -191,9 +192,11 @@ function findTaxId(rows: Row[]): Field | undefined {
   return undefined;
 }
 
+const longNumber = (word: Word) => /^\W?(\d{8,17})\W*$/.exec(word.text)?.[1] ?? '';
+
 function findBank(rows: Row[]): Field | undefined {
   const pattern = /(?<![-\w])(iban|(bank )?(account|acct|a\/c)( ?(number|no\b\.?|num\b\.?|#))?)(?![-\w])(?! name)/i;
-  const nearBank = rows.map((_, i) => rows.slice(Math.max(0, i - 4), i + 5).some((r) => /routing|\baba\b|\bbank|iban|swift|wire|\bach\b|remit|transfer|\bpay\b/i.test(r.text)));
+  const nearBank = rows.map((_, i) => rows.slice(Math.max(0, i - 4), i + 5).some((r) => /routing|\baba\b|\bbank|iban|swift|wire|\bach\b|remit|transfer|deposit|\bpay\b/i.test(r.text)));
   const found = new Map<string, Candidate>();
   for (const hit of findLabels(rows, pattern)) {
     const before = hit.row.text.slice(0, hit.row.text.toLowerCase().indexOf(hit.label[0]!.text.toLowerCase()));
@@ -206,9 +209,11 @@ function findBank(rows: Row[]): Field | undefined {
     // A long number beside payment words with a label we do not know. It is shown as doubtful, so it can only stop a payment.
     for (const row of rows.filter((_, i) => nearBank[i]))
       for (const [i, word] of row.words.entries()) {
-        const value = word.text.replace(/[^\dA-Z]/gi, '');
+        const value = longNumber(word);
         const before = row.words.slice(Math.max(0, i - 2), i).map((w) => w.text).join(' ');
-        if (/^\d{8,17}$/.test(value) && !/routing|\baba\b|phone|tel|fax/i.test(before))
+        // A US routing number has nine digits. Beside another long number it is not the account.
+        const routing = value.length === 9 && row.words.some((w) => w !== word && longNumber(w));
+        if (value && !routing && !/routing|\b(aba|rtg)\b|phone|tel|fax/i.test(before))
           return toField({ value, words: [word], strength: 1, how: 'A long number beside the payment details, without a label we know' }, false);
       }
   }
@@ -256,12 +261,12 @@ interface MoneyHit {
 }
 
 const TOTAL_STRONG =
-  /(?<![-\w])(total (amount )?(due|payable|usd|to pay|owed)|(amount|balance) (now )?(due|payable|owing)|grand total|invoice total|total (invoice|amount)( (amount|value))?|please pay|pay this amount|now due)(?! date)/i;
+  /(?<![-\w])(total (amount )?(due|payable|usd|to pay|owed)|(amount|balance) (now )?(due|payable|owing)|grand total|invoice total|total (invoice|amount)( (amount|value))?|please pay|pay this amount|now due|(?<=^|balance |amount )to pay)(?! date)/i;
 const TOTAL_WEAK = /^total\b(?! (includes|including|quantity|qty|hours|units|weight|net|before|excl|tax|discount))/i;
-const SUBTOTAL = /(?<![-\w])(sub[- ]?total|net (amount|total|value)|total (net|before tax|excl\S*)|amount before tax|taxable amount|goods total|merchandise)\b/i;
+const SUBTOTAL = /(?<![-\w])(sub[- ]?total|net (amount|total|value)|total (net|before tax|excl\S*)|amount before tax|taxable amount|goods total|merchandise|before tax|current charges|line haul|sum of (items|lines))\b/i;
 const DISCOUNT = /(?<![-\w])(discount|rebate|less\b)/i;
 const SHIPPING = /(?<![-\w])(shipping|delivery|freight|handling|postage|carriage|fuel surcharge|surcharge)\b/i;
-const TAX = /(?<![-\w])(tax|vat|gst|hst)\b(?! (id|no\b|number|reg|invoice|ref|due on|exempt))/i;
+const TAX = /(?<![-\w]|before |excluding |excl\.? )(tax|vat|gst|hst)\b(?! (id|no\b|number|reg|invoice|ref|due on|exempt))/i;
 const TAX_INSIDE = /\bincl(udes|uding|uded|usive|\.)?\b.*(tax|vat|gst)\b|\b(tax|vat|gst)\b[^$]*\bincl/i;
 
 function moneyRight(row: Row, after: Word): { amount: Decimal; words: Word[] } | null {
@@ -300,6 +305,8 @@ interface Totals {
   tax?: Field;
   total?: Field;
   taxIncluded: boolean;
+  /** The line amounts lead to the total or subtotal on the page. */
+  linesAddUp: boolean;
 }
 
 function sumHits(hits: MoneyHit[]): MoneyHit | undefined {
@@ -342,17 +349,16 @@ function findTotals(rows: Row[], table: LineTable): Totals {
         ? { ...asField(total, true), sure: true, how: `Next to "${total.label}". The lines and tax add up to it` }
         : asField(total, rivals.length === 0, rivals.length > 0 ? `The page shows more than one total: ${[total, ...rivals].map((h) => usd(h.amount)).join(' and ')}` : undefined)),
     taxIncluded: Boolean(taxInside) || inside.length > 0,
+    linesAddUp: table.sum !== null && ((proven && !subtotal) || [subtotal, total].some((h) => h && table.sum!.minus(h.amount).abs().lte(ROUNDING))),
   };
-}
-
-function addsUp(table: LineTable, { subtotal, total }: Totals): boolean {
-  return table.sum !== null && [subtotal, total].some((f) => f && table.sum!.minus(f.value).abs().lte(ROUNDING));
 }
 
 // What kind of document is this? -------------------------------------------------------------------
 
 const OTHER_DOCUMENT =
   /^\W*((account )?statement( of account)?|purchase order|quotation|quote|estimate|pro ?-?forma( invoice)?|packing (slip|list)|delivery (note|ticket)|order (confirmation|acknowledge?ment)|(payment |sales |official )?receipt|remittance advice|(final |payment |friendly )?reminder|past due notice|credit (note|memo)(randum)?)\b/i;
+
+const INVOICE_TITLE = /^\W*(\w+ )?invoice( [#\w-]*\d[\w-]*)?\W*$/i;
 
 function checkDocumentType(rows: Row[]) {
   const pageOne = rows.filter((r) => r.page === 1);
@@ -365,7 +371,9 @@ function checkDocumentType(rows: Row[]) {
       return large || capitalsAlone;
     }),
   );
-  const title = headings.map((s) => OTHER_DOCUMENT.exec(s.text)?.[1]).find(Boolean);
+  // The first title decides. "Delivery note" further down an invoice is only a label.
+  const first = headings.find((s) => OTHER_DOCUMENT.test(s.text) || INVOICE_TITLE.test(s.text));
+  const title = first && OTHER_DOCUMENT.exec(first.text)?.[1];
   if (title) throw new Refusal(/credit/i.test(title) ? 'creditNote' : 'notInvoice', title.toLowerCase());
   if (!rows.some((r) => /invoice|\binv\b|\bbill\b/i.test(r.text))) throw new Refusal('notInvoice');
 }
@@ -378,16 +386,19 @@ const CURRENCIES: [RegExp, string][] = [
   [/\bAUD\b|A\$/, 'AUD'],
 ];
 
+/** Rows about earlier bills. They may show larger amounts than this invoice. */
+const EARLIER_MONEY = /\b(previous|prior|last|opening) (balance|invoice|bill)|payments? received|credit limit/i;
+
 export function extractInvoice(pages: Page[], known: KnownNames): Invoice {
   const rows = pages.flatMap(toRows);
   checkDocumentType(rows);
   let table = extractLines(rows);
   let found = findTotals(rows, table);
-  if (table.guessed && !addsUp(table, found)) {
+  if (table.guessed && !found.linesAddUp) {
     table = { lines: [], rows: [], sum: null, guessed: true };
     found = findTotals(rows, table);
   }
-  const { taxIncluded, ...totals } = found;
+  const { taxIncluded, linesAddUp, ...totals } = found;
   if (totals.total && D(totals.total.value).lte(0)) throw new Refusal('creditNote', 'credit note');
   const number = findInvoiceNumber(rows);
   const best = (labels: [RegExp, number][], read: Reader, name: string) => {
@@ -398,7 +409,7 @@ export function extractInvoice(pages: Page[], known: KnownNames): Invoice {
   const total = totals.total && D(totals.total.value);
   const explained = [totals.subtotal, totals.total].map((f) => f?.value);
   const larger = total
-    ? rows.flatMap((r) => r.words).flatMap((w) => {
+    ? rows.filter((r) => !(linesAddUp && EARLIER_MONEY.test(r.text))).flatMap((r) => r.words).flatMap((w) => {
         const amount = parseAmount(w.text);
         return amount?.isMoney && amount.value.gt(total) && !explained.includes(plain(amount.value)) ? [plain(amount.value)] : [];
       })

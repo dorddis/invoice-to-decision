@@ -38,7 +38,7 @@ export function DecisionPanel({ run, invoice, onAnswer }: Props) {
     <section className="decision" data-tone={tone} aria-labelledby="outcome">
       <h1 id="outcome">{label}</h1>
       <p className="headline">{decision.headline}</p>
-      {decision.balance && decision.net && ['approved', 'overBalance'].includes(decision.reason ?? 'approved') && <BalanceBar decision={decision} />}
+      {decision.balance && decision.net && ['approved', 'overBalance'].includes(decision.reason ?? 'approved') && <BalanceBar decision={decision} taxShown={Boolean(invoice.fields.tax)} />}
       {decision.reason === 'poNotPrinted' && <Evidence decision={decision} />}
       <Step who={step.who} needs={step.needs} />
       {decision.outcome === 'hold' && others.length > 0 && (
@@ -70,7 +70,7 @@ const Step = ({ who, needs }: { who: string; needs: string }) => (
   </dl>
 );
 
-function BalanceBar({ decision }: { decision: Result }) {
+function BalanceBar({ decision, taxShown }: { decision: Result; taxShown: boolean }) {
   const value = D(decision.balance!.value);
   const before = D(decision.balance!.before);
   const net = D(decision.net!);
@@ -88,7 +88,7 @@ function BalanceBar({ decision }: { decision: Result }) {
       </div>
       <figcaption>
         <span className="k-before">{usd(before)} invoiced earlier</span>
-        <span className="k-now">{usd(net)} this invoice, before tax</span>
+        <span className="k-now">{usd(net)} this invoice{taxShown && ', before tax'}</span>
         {over.gt(0) && <span className="k-over">{usd(over)} of it over the PO</span>}
         <span>
           {decision.poId} is worth {usd(value)}

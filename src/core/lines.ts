@@ -4,13 +4,13 @@ import { D, parseAmount, plain, toCents } from './money';
 import type { Line, Word } from './types';
 
 const COLUMNS = {
-  text: /^(description|item|items|service|details|product|work|particulars|goods|activity)$/i,
-  quantity: /^(qty\.?|quantity|units|hours|hrs|pcs|count)$/i,
-  price: /^(price|rate|each|cost)$/i,
-  amount: /^(amount|total|extended|ext\.?|value)$/i,
+  text: /^(description|item|items|service|details|product|work|particulars|goods|activity|article|analysis|test|lane|part)$/i,
+  quantity: /^(qty\.?|quantity|units|hours|hrs|pcs|count|ord|shp|weeks|days|loads|visits|samples)$/i,
+  price: /^(price|rate|each|cost|fee|unit)$/i,
+  amount: /^(amount|amt|total|extended|ext\.?|value|charges?)$/i,
 };
 const END_OF_TABLE =
-  /^(sub[- ]?total|total|net (amount|total|value)|(\w+ )?(sales )?tax|vat|gst|hst|discount|shipping|freight charge|delivery charge|handling|grand total|(amount|balance) (now )?(due|payable|owing)|invoice total|please pay|pay this|now due|goods total|taxable amount)\b/i;
+  /^(sub[- ]?total|total|net (amount|total|value)|(\w+ )?(sales )?tax|vat|gst|hst|discount|shipping|freight charge|delivery charge|handling|grand total|(amount|balance) (now )?(due|payable|owing)|invoice total|please pay|pay this|now due|goods total|taxable amount|merchandise|(fuel )?surcharge|line haul|current charges|sum of|before tax|(balance |amount )?to pay)\b/i;
 const CARRIED = /carried forward|brought forward|page total|continued|carry over/i;
 
 export interface LineTable {
@@ -39,6 +39,12 @@ function headerOf(row: Row): Word | null {
   const amount = row.words.filter((w) => COLUMNS.amount.test(w.text)).at(-1);
   const hasFigures = numbersIn(row).some((c) => c.isMoney);
   return kinds.length >= 2 && amount && !hasFigures ? amount : null;
+}
+
+/** A totals label with its figure, or several totals labels side by side with the figures under them. */
+function endsTable(row: Row): boolean {
+  const labels = row.segments.filter((s) => END_OF_TABLE.test(s.text)).length;
+  return labels > 1 || (labels === 1 && numbersIn(row).some((c) => c.isMoney));
 }
 
 function toLine(row: Row, amountColumn: Word | null): Line | null {
@@ -89,7 +95,7 @@ export function extractLines(rows: Row[]): LineTable {
       used.push(row);
       continue;
     }
-    if (row.segments.some((s) => END_OF_TABLE.test(s.text)) && numbersIn(row).some((c) => c.isMoney)) {
+    if (endsTable(row)) {
       column = null;
       continue;
     }
@@ -103,7 +109,7 @@ export function extractLines(rows: Row[]): LineTable {
 
 /** No table header: a letter-style invoice. Rows with words and one amount above the totals are its lines. */
 function bundled(rows: Row[]): LineTable {
-  const end = rows.findIndex((r) => r.segments.some((s) => END_OF_TABLE.test(s.text)) && numbersIn(r).some((c) => c.isMoney));
+  const end = rows.findIndex(endsTable);
   const taken: Row[] = [];
   const lines: Line[] = [];
   for (const row of rows.slice(0, end === -1 ? rows.length : end)) {

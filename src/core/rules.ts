@@ -382,15 +382,16 @@ function checkAmounts(c: Case): Check[] {
     { label: `${po.id} value`, value: usd(value) },
     { label: 'already invoiced on it', value: usd(before) },
     { label: 'left on the PO', value: usd(left) },
-    { label: `this invoice before tax`, value: usd(net) },
+    { label: invoice.fields.tax ? 'this invoice before tax' : 'this invoice', value: usd(net) },
     { label: 'allowed over', value: usd(allowed) },
   ];
+  const billed = invoice.fields.tax ? `${usd(net)} before tax` : `${usd(net)}, with no tax shown separately`;
   const agreed = answered(c, 'overBalance');
   const fits: Omit<Check, 'status' | 'says'> = { stage, rule: 'Fits in what is left on the PO', compared, fields: ['total'] };
-  if (over.lte(0)) checks.push({ ...fits, status: 'pass', says: `${usd(net)} before tax fits in the ${usd(left)} left on ${po.id}.` });
+  if (over.lte(0)) checks.push({ ...fits, status: 'pass', says: `${billed}, fits in the ${usd(left)} left on ${po.id}.` });
   else if (over.lte(allowed)) checks.push({ ...fits, status: 'pass', says: `${usd(over)} over what is left, which is inside the ${usd(allowed)} allowed for the whole PO.` });
   else if (agreed?.accepted && over.lte(agreed.accepted)) checks.push({ ...fits, status: 'pass', says: `${usd(over)} over, agreed by ${agreed.by}: ${agreed.note}` });
-  else checks.push({ ...fits, status: 'stop', reason: 'overBalance', figure: plain(over), says: `Only ${usd(left)} is left on ${po.id}. This invoice is ${usd(net)} before tax, ${usd(over)} too much.` });
+  else checks.push({ ...fits, status: 'stop', reason: 'overBalance', figure: plain(over), says: `Only ${usd(left)} is left on ${po.id}. This invoice is ${billed}. That is ${usd(over)} too much.` });
 
   checks.push(...checkLines(c, po));
   return checks;

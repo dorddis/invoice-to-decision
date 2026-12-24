@@ -1,7 +1,7 @@
 import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
 import type { PDFDocumentProxy, PDFPageProxy } from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
-import { createWorker, OEM, type Worker } from 'tesseract.js';
+import { createWorker, OEM, PSM, type Worker } from 'tesseract.js';
 import { findSkew, rotated } from './deskew';
 import { textLayerWords } from './textLayer';
 import { Refusal } from './refusal';
@@ -46,6 +46,10 @@ function ocrWorker(): Promise<Worker> {
     workerPath: `${ENGINES}/ocr/worker.min.js`,
     corePath: `${ENGINES}/ocr`,
     langPath: `${ENGINES}/ocr`,
+  }).then(async (worker) => {
+    // The library default expects one block of text. On scans with boxed tables it loses whole rows.
+    await worker.setParameters({ tessedit_pageseg_mode: PSM.AUTO });
+    return worker;
   });
   ocr.catch(() => {
     ocr = null;
