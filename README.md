@@ -64,7 +64,7 @@ The third row is the fair one. The second row was measured on invoices the fixes
 
 The sets are small and were made for this demo. Real vendors will bring layouts that neither set has. What the numbers do show is how it fails: it holds or refuses, and a person looks.
 
-Time per invoice on one laptop (Apple M5 Pro): a text PDF takes about 0.04 seconds, 0.09 at worst. A scan takes about 0.6 seconds, 1.1 at worst. The first scan on a slow connection also waits for a download of 4.5 to 7 MB, depending on how the server compresses it.
+Time per invoice on one laptop (Apple M5 Pro): a text PDF takes about 0.04 seconds, 0.09 at worst. A scan takes about 0.6 seconds, 1.1 at worst. The first scan also waits for the text recognition to download, about 4.5 MB. On the live site that first scan took 4 to 19 seconds in five fresh browsers on a home connection. Later scans take about a second.
 
 ## Assumptions
 

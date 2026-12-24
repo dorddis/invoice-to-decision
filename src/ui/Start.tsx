@@ -51,7 +51,7 @@ export function Start({ runs, stepMode, onStepMode, onFile, onSample }: Props) {
           <input type="checkbox" checked={stepMode} onChange={(e) => onStepMode(e.target.checked)} />
           Pause after each stage, so you can follow it
         </label>
-        <p className="hint">A run takes about a second or less. Your file is read inside this browser and is not uploaded. History stays in this browser too.</p>
+        <p className="hint">A run takes about a second. The first scan takes longer, because the text recognition (about 5 MB) has to download. Your file is read inside this browser and is not uploaded. History stays in this browser too.</p>
       </section>
       <section className="samples">
         <h2>Start with a clean one</h2>

@@ -40,6 +40,7 @@ export async function openPdf(bytes: Uint8Array): Promise<PDFDocumentProxy> {
 }
 
 let ocr: Promise<Worker> | null = null;
+let ocrReady = false;
 
 function ocrWorker(): Promise<Worker> {
   ocr ??= createWorker('eng', OEM.LSTM_ONLY, {
@@ -49,6 +50,7 @@ function ocrWorker(): Promise<Worker> {
   }).then(async (worker) => {
     // The library default expects one block of text. On scans with boxed tables it loses whole rows.
     await worker.setParameters({ tessedit_pageseg_mode: PSM.AUTO });
+    ocrReady = true;
     return worker;
   });
   ocr.catch(() => {
@@ -114,6 +116,10 @@ export async function readPages(pdf: PDFDocumentProxy, onPage: (text: string) =>
       continue;
     }
     if (++scanned > MAX_SCANNED_PAGES) throw new Refusal('tooManyScans');
+    if (!ocrReady) {
+      onPage('This is a scan. Downloading the text recognition, about 5 MB. This happens once.');
+      await ocrWorker();
+    }
     onPage(`Page ${n} of ${pdf.numPages}: a picture, reading it with OCR`);
     pages.push(await readScan(page, n));
   }
