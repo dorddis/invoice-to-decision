@@ -4,7 +4,6 @@
   "private": true,
   "type": "module",
   "description": "Reads a vendor invoice PDF, checks it against purchase orders and past invoices, and gives one decision with the reasons.",
-  "license": "MIT",
   "engines": {
     "node": ">=22"
   },
