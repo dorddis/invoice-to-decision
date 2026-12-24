@@ -1,6 +1,6 @@
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import { extractInvoice } from './extract';
-import { usd } from './money';
+import { inCurrency } from './money';
 import { openPdf, readPages } from './read';
 import { Refusal } from './refusal';
 import { openCase, STAGES, type Check, type StageKey } from './rules';
@@ -106,7 +106,7 @@ function describePages(pages: Page[]) {
   return { says: `${words} words. ${scans.length === pages.length ? 'Scanned' : `${scans.length} scanned page(s)`}, read with OCR${turned.length ? ` after straightening by ${turned.join(', ')}` : ''}.` };
 }
 
-function describeInvoice({ fields, lines }: Invoice) {
+function describeInvoice({ fields, lines, currency }: Invoice) {
   const { vendorName, invoiceNumber, total } = fields;
-  return `${vendorName?.value ?? 'Unknown vendor'}, ${invoiceNumber?.value ?? 'no number'}, ${total ? usd(total.value) : 'no total'}, ${lines.length} line${lines.length === 1 ? '' : 's'}.`;
+  return `${vendorName?.value ?? 'Unknown vendor'}, ${invoiceNumber?.value ?? 'no number'}, ${total ? inCurrency(total.value, currency) : 'no total'}, ${lines.length} line${lines.length === 1 ? '' : 's'}.`;
 }

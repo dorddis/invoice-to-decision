@@ -202,6 +202,16 @@ function findBank(rows: Row[]): Field | undefined {
     const value = words && readAccount(words)?.value;
     if (value && !found.has(value)) found.set(value, { value, words, strength: 1, how: `Next to "${hit.label.map((w) => w.text).join(' ')}"` });
   }
+  if (found.size === 0) {
+    // A long number beside payment words with a label we do not know. It is shown as doubtful, so it can only stop a payment.
+    for (const row of rows.filter((_, i) => nearBank[i]))
+      for (const [i, word] of row.words.entries()) {
+        const value = word.text.replace(/[^\dA-Z]/gi, '');
+        const before = row.words.slice(Math.max(0, i - 2), i).map((w) => w.text).join(' ');
+        if (/^\d{8,17}$/.test(value) && !/routing|\baba\b|phone|tel|fax/i.test(before))
+          return toField({ value, words: [word], strength: 1, how: 'A long number beside the payment details, without a label we know' }, false);
+      }
+  }
   const all = [...found.values()];
   if (all.length === 0) return undefined;
   if (all.length === 1) return toField(all[0]!);

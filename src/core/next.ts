@@ -82,7 +82,7 @@ const GUIDES: Record<Reason, (f: Facts) => Guide> = {
     who: 'AP lead',
     needs: `Call ${f.contact} on ${f.phone}, the number we have on file, and ask whether the account really changed. Do not use a phone number or email from this invoice.`,
     ask: `Your invoice shows a bank account that is different from the one we paid last time. We will call ${f.contact} on the number we have on file to confirm it. Please do not send bank details by email. Payment is on hold until we have spoken.`,
-    answer: { question: 'Did the vendor confirm the new account on a call to the number on file?', button: 'Yes, account confirmed', notePlaceholder: `For example: spoke to ${f.contact} on ${f.phone}` },
+    answer: { question: 'Did the vendor confirm the new account on a call to the number on file?', button: 'Yes, account confirmed', notePlaceholder: `For example: called ${f.contact} today` },
   }),
   bankUnclear: (f) => ({
     audience: 'vendor',

@@ -12,6 +12,8 @@ export function usd(value: Decimal.Value): string {
   return `${d.isNegative() && !d.isZero() ? '-' : ''}$${text}`;
 }
 
+export const inCurrency = (value: Decimal.Value, currency: string) => (currency === 'USD' ? usd(value) : `${currency} ${usd(value).replace('$', '')}`);
+
 const US = /^\d{1,3}(,\d{3})+(\.\d{1,4})?$|^\d+(\.\d{1,4})?$/;
 const EURO = /^\d{1,3}(\.\d{3})+,\d{2}$|^\d+,\d{2}$/;
 

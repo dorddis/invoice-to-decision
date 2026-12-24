@@ -1,5 +1,5 @@
 import type Decimal from 'decimal.js';
-import { longDate } from './dates';
+import { longDate, longPeriod } from './dates';
 import { invoicedOn, orderValue, type ApprovedInvoice, type Ledger, type PurchaseOrder, type Vendor } from './ledger';
 import { D, plain, toCents, usd } from './money';
 import { nameLikeness, wordsInCommon } from './names';
@@ -117,9 +117,9 @@ function checkReading(c: Case): Check[] {
     rule: 'Number, date and total are present',
     status: missing.length ? 'stop' : 'pass',
     reason: missing.length ? 'missing' : undefined,
-    says: missing.length ? `The invoice has no ${list(missing.map(fieldName))}.` : 'All three are on the invoice.',
+    says: missing.length ? `Missing from the invoice: ${list(missing.map(fieldName))}.` : 'All three are on the invoice.',
     compared: REQUIRED.map((k) => ({ label: fieldName(k), value: invoice.fields[k]?.value ?? 'not found' })),
-    fields: REQUIRED,
+    fields: missing.length ? missing : REQUIRED,
   });
 
   if (invoice.otherNumbers.length)
@@ -260,10 +260,10 @@ function checkDuplicate(c: Case): Check[] {
     const sameWork = (both(period, i.period) && period === i.period) || (both(work, i.workRef) && digits(work) === digits(i.workRef));
     const otherWork = (both(period, i.period) && period !== i.period) || (both(work, i.workRef) && !sameWork && !oneDigitOff(work, i.workRef));
     const evidence: Compared[] = [
-      ...(period || i.period ? [{ label: 'period', value: `${period || 'not printed'} / ${i.period || 'none'}` }] : []),
+      ...(period || i.period ? [{ label: 'period', value: `${period ? longPeriod(period) : 'not printed'} / ${i.period ? longPeriod(i.period) : 'none'}` }] : []),
       ...(work || i.workRef ? [{ label: 'work or delivery reference', value: `${work || 'not printed'} / ${i.workRef || 'none'}` }] : []),
     ];
-    if (sameWork) return suspect(i, `A new number, but the same amount and the same ${both(work, i.workRef) && digits(work) === digits(i.workRef) ? `job (${work})` : `period (${period})`} as ${i.number}, ${where(i)}.`, evidence);
+    if (sameWork) return suspect(i, `A new number, but the same amount and the same ${both(work, i.workRef) && digits(work) === digits(i.workRef) ? `job (${work})` : `period (${longPeriod(period)})`} as ${i.number}, ${where(i)}.`, evidence);
     if (otherWork) {
       different.push(i);
       continue;
@@ -277,7 +277,7 @@ function checkDuplicate(c: Case): Check[] {
     return [{
       ...base,
       status: 'pass',
-      says: `Same amount as ${latest.number}, but for ${period && latest.period ? `a different period (${period}, not ${latest.period})` : `different work (${work}, not ${latest.workRef})`}, so it is not a duplicate.`,
+      says: `Same amount as ${latest.number}, but for ${period && latest.period ? `a different period (${longPeriod(period)}, not ${longPeriod(latest.period)})` : `different work (${work}, not ${latest.workRef})`}, so it is not a duplicate.`,
       compared: show(latest),
     }];
   return [{ ...base, status: 'pass', says: `No earlier ${vendorName} invoice has this number, or this amount for the same work.`, compared: [{ label: 'earlier invoices compared', value: String(earlier.length) }] }];

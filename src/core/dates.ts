@@ -54,6 +54,9 @@ export function longDate(isoDate: string): string {
   return d ? `${d} ${name} ${y}` : `${name} ${y}`;
 }
 
+/** "2026-12" or "2026-10-01 to 2026-11-30", as parsePeriod writes them. */
+export const longPeriod = (period: string) => period.split(' to ').map(longDate).join(' to ');
+
 export function addDays(isoDate: string, days: number): string {
   const date = new Date(`${isoDate}T00:00:00Z`);
   date.setUTCDate(date.getUTCDate() + days);
