@@ -1,0 +1,295 @@
+[
+ {
+  "file": "havisham-jackets.pdf",
+  "expect": "approved",
+  "truth": {
+   "source": "text",
+   "lines": 2,
+   "fields": {
+    "taxId": "00-8315577",
+    "invoiceNumber": "HUL-11932",
+    "invoiceDate": "2026-12-09",
+    "poNumber": "PO-20428",
+    "subtotal": "1957.00",
+    "tax": "141.88",
+    "total": "2098.88",
+    "bankAccount": "0000762493"
+   }
+  }
+ },
+ {
+  "file": "ostrander-letter.pdf",
+  "expect": "approved",
+  "truth": {
+   "source": "text",
+   "lines": 0,
+   "fields": {
+    "taxId": "00-9471206",
+    "invoiceNumber": "OPC-2304",
+    "invoiceDate": "2026-12-10",
+    "poNumber": "PO-20405",
+    "tax": "46.40",
+    "total": "686.40",
+    "bankAccount": "0000319085",
+    "workRef": "VISIT-1208"
+   }
+  }
+ },
+ {
+  "file": "pemberton-water.pdf",
+  "expect": "approved",
+  "truth": {
+   "source": "text",
+   "lines": 1,
+   "fields": {
+    "taxId": "00-7203368",
+    "invoiceNumber": "PLS-6641",
+    "invoiceDate": "2026-12-16",
+    "poNumber": "PO-20437",
+    "tax": null,
+    "total": "780.00",
+    "bankAccount": null
+   }
+  }
+ },
+ {
+  "file": "brightwell-pallet-covers.pdf",
+  "expect": "approved",
+  "truth": {
+   "source": "text",
+   "lines": 1,
+   "fields": {
+    "taxId": "00-1840221",
+    "invoiceNumber": "BP-88252",
+    "invoiceDate": "2026-12-17",
+    "poNumber": "PO-20444",
+    "subtotal": "690.00",
+    "tax": "50.03",
+    "total": "740.03",
+    "bankAccount": "0000417722",
+    "workRef": "PS-51290"
+   }
+  }
+ },
+ {
+  "file": "marlowe-recipe-cards.pdf",
+  "expect": "approved",
+  "truth": {
+   "source": "text",
+   "lines": 1,
+   "fields": {
+    "taxId": "00-5127349",
+    "invoiceNumber": "MPH-4481",
+    "invoiceDate": "2026-12-18",
+    "poNumber": "PO-20445",
+    "subtotal": "740.00",
+    "tax": "53.65",
+    "total": "793.65",
+    "bankAccount": "0000903318",
+    "workRef": "JOB-2263"
+   }
+  }
+ },
+ {
+  "file": "quillon-conveyor.pdf",
+  "expect": "overBalance",
+  "truth": {
+   "source": "text",
+   "lines": 2,
+   "fields": {
+    "taxId": "00-4058812",
+    "invoiceNumber": "QIS-30744",
+    "invoiceDate": "2026-12-19",
+    "poNumber": "PO-20396",
+    "subtotal": "2000.50",
+    "tax": "145.04",
+    "total": "2145.54",
+    "bankAccount": "0000671150",
+    "workRef": "DN-6402"
+   }
+  }
+ },
+ {
+  "file": "havisham-december-rental.pdf",
+  "expect": "approved",
+  "truth": {
+   "source": "text",
+   "lines": 1,
+   "fields": {
+    "taxId": "00-8315577",
+    "invoiceNumber": "HUL-11987",
+    "invoiceDate": "2026-12-28",
+    "poNumber": "PO-20399",
+    "tax": "57.42",
+    "total": "849.42",
+    "bankAccount": "0000762493"
+   }
+  }
+ },
+ {
+  "file": "carrow-new-account.pdf",
+  "expect": "bankChanged",
+  "truth": {
+   "source": "text",
+   "lines": 1,
+   "fields": {
+    "taxId": "00-2716054",
+    "invoiceNumber": "CF-2026-12",
+    "invoiceDate": "2026-12-31",
+    "poNumber": "PO-20388",
+    "tax": "105.13",
+    "total": "1555.13",
+    "bankAccount": "0000198446",
+    "period": "2026-12"
+   }
+  }
+ },
+ {
+  "file": "brightwell-lookalike.pdf",
+  "expect": "vendorMismatch",
+  "truth": {
+   "source": "text",
+   "lines": 3,
+   "fields": {
+    "taxId": "00-6619034",
+    "invoiceNumber": "BP-88260",
+    "invoiceDate": "2026-12-18",
+    "poNumber": "PO-20417",
+    "subtotal": "2414.00",
+    "tax": "175.02",
+    "total": "2589.02",
+    "bankAccount": "0000733092"
+   }
+  }
+ },
+ {
+  "file": "ostrander-netting-two-pages.pdf",
+  "expect": "approved",
+  "truth": {
+   "source": "text",
+   "lines": 1,
+   "fields": {
+    "taxId": "00-9471206",
+    "invoiceNumber": "OPC-2310",
+    "invoiceDate": "2026-12-21",
+    "poNumber": "PO-20439",
+    "tax": "170.38",
+    "total": "2520.38",
+    "bankAccount": "0000319085"
+   }
+  }
+ },
+ {
+  "file": "tessaly-fuel-surcharge.pdf",
+  "expect": "overBalance",
+  "truth": {
+   "source": "text",
+   "lines": 1,
+   "fields": {
+    "taxId": "00-3391780",
+    "invoiceNumber": "TFL-1219",
+    "invoiceDate": "2026-12-20",
+    "poNumber": "PO-20431",
+    "shipping": "152.00",
+    "tax": null,
+    "total": "3192.00",
+    "bankAccount": "0000220946"
+   }
+  }
+ },
+ {
+  "file": "quillon-quotation.pdf",
+  "expect": "refused",
+  "truth": {
+   "source": "text",
+   "lines": 0,
+   "fields": {}
+  }
+ },
+ {
+  "file": "brightwell-total-cut-off.pdf",
+  "expect": "missing",
+  "truth": {
+   "source": "text",
+   "lines": 1,
+   "fields": {
+    "taxId": "00-1840221",
+    "invoiceNumber": "BP-88263",
+    "invoiceDate": "2026-12-19",
+    "poNumber": "PO-20433",
+    "total": null,
+    "bankAccount": null
+   }
+  }
+ },
+ {
+  "file": "tessaly-toledo-scan.pdf",
+  "expect": "poNotPrinted",
+  "truth": {
+   "source": "scan",
+   "lines": 3,
+   "fields": {
+    "taxId": "00-3391780",
+    "invoiceNumber": "TFL-1211",
+    "invoiceDate": "2026-12-16",
+    "poNumber": null,
+    "total": "1836.00",
+    "bankAccount": "0000220946"
+   }
+  }
+ },
+ {
+  "file": "quillon-pump-scan.pdf",
+  "expect": "approved",
+  "truth": {
+   "source": "scan",
+   "lines": 2,
+   "fields": {
+    "taxId": "00-4058812",
+    "invoiceNumber": "QIS-30751",
+    "invoiceDate": "2026-12-18",
+    "poNumber": "PO-20447",
+    "subtotal": "1032.80",
+    "tax": "74.88",
+    "total": "1107.68",
+    "bankAccount": "0000671150",
+    "workRef": "DN-6411"
+   }
+  }
+ },
+ {
+  "file": "odette-renumbered-scan.pdf",
+  "expect": "possibleDuplicate",
+  "truth": {
+   "source": "scan",
+   "lines": 1,
+   "fields": {
+    "taxId": "00-6640915",
+    "invoiceNumber": "OR-7790",
+    "invoiceDate": "2026-12-22",
+    "poNumber": "PO-20409",
+    "tax": null,
+    "total": "1875.00",
+    "bankAccount": "0000138864",
+    "workRef": "WO-5512"
+   }
+  }
+ },
+ {
+  "file": "pemberton-swabs-scan.pdf",
+  "expect": "approved",
+  "truth": {
+   "source": "scan",
+   "lines": 2,
+   "fields": {
+    "taxId": "00-7203368",
+    "invoiceNumber": "PLS-6655",
+    "invoiceDate": "2026-12-21",
+    "poNumber": "PO-20421",
+    "tax": null,
+    "total": "1604.00",
+    "bankAccount": "0000554027"
+   }
+  }
+ }
+]
