@@ -3,7 +3,7 @@ import type { PDFDocumentProxy, PDFPageProxy } from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
 import { createWorker, OEM, PSM, type Worker } from 'tesseract.js';
 import { findSkew, rotated } from './deskew';
-import { textLayerWords } from './textLayer';
+import { readTextLayer } from './textLayer';
 import { Refusal } from './refusal';
 import type { Page, Word } from './types';
 
@@ -12,7 +12,7 @@ pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 const ENGINES = '/engines';
 /** Pixels per PDF point for OCR. 3 is 216 dpi. */
 const OCR_SCALE = 3;
-/** A page with fewer words than this in its text layer is treated as a picture. */
+/** A page that shows a picture and has fewer words than this in its text layer is a scan. */
 const MIN_TEXT_WORDS = 8;
 export const MAX_BYTES = 15 * 1024 * 1024;
 export const MAX_PAGES = 30;
@@ -107,8 +107,8 @@ export async function readPages(pdf: PDFDocumentProxy, onPage: (text: string) =>
   for (let n = 1; n <= pdf.numPages; n++) {
     const page = await pdf.getPage(n);
     const { width, height } = page.getViewport({ scale: 1 });
-    const words = await textLayerWords(page, n);
-    if (words.length >= MIN_TEXT_WORDS) {
+    const { words, hasPicture } = await readTextLayer(page, n);
+    if (words.length >= MIN_TEXT_WORDS || (words.length > 0 && !hasPicture)) {
       onPage(`Page ${n} of ${pdf.numPages}: real text, ${words.length} words`);
       pages.push({ page: n, width, height, source: 'text', angle: 0, words });
       continue;
@@ -117,6 +117,6 @@ export async function readPages(pdf: PDFDocumentProxy, onPage: (text: string) =>
     onPage(`Page ${n} of ${pdf.numPages}: a picture, reading it with OCR`);
     pages.push(await readScan(page, n));
   }
-  if (pages.every((p) => p.words.length < MIN_TEXT_WORDS)) throw new Refusal('unreadable');
+  if (pages.reduce((sum, p) => sum + p.words.length, 0) < MIN_TEXT_WORDS) throw new Refusal('unreadable');
   return pages;
 }

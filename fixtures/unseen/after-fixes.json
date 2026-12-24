@@ -7,13 +7,13 @@
   "wrongApprovals": 0,
   "secondsText": {
    "runs": 13,
-   "median": 0.032,
-   "worst": 0.061
+   "median": 0.034,
+   "worst": 0.083
   },
   "secondsScan": {
    "runs": 4,
-   "median": 0.58,
-   "worst": 0.8
+   "median": 0.643,
+   "worst": 0.855
   }
  },
  "results": [
@@ -29,7 +29,7 @@
     "want": 2,
     "got": 2
    },
-   "seconds": 0.061,
+   "seconds": 0.083,
    "fields": [
     {
      "name": "taxId",
@@ -101,7 +101,7 @@
     "want": 0,
     "got": 0
    },
-   "seconds": 0.032,
+   "seconds": 0.031,
    "fields": [
     {
      "name": "taxId",
@@ -317,7 +317,7 @@
     "want": 1,
     "got": 0
    },
-   "seconds": 0.032,
+   "seconds": 0.038,
    "fields": [
     {
      "name": "taxId",
@@ -396,7 +396,7 @@
     "want": 2,
     "got": 2
    },
-   "seconds": 0.034,
+   "seconds": 0.036,
    "fields": [
     {
      "name": "taxId",
@@ -540,7 +540,7 @@
     "want": 1,
     "got": 1
    },
-   "seconds": 0.031,
+   "seconds": 0.038,
    "fields": [
     {
      "name": "taxId",
@@ -612,7 +612,7 @@
     "want": 3,
     "got": 3
    },
-   "seconds": 0.036,
+   "seconds": 0.033,
    "fields": [
     {
      "name": "taxId",
@@ -684,7 +684,7 @@
     "want": 1,
     "got": 1
    },
-   "seconds": 0.042,
+   "seconds": 0.031,
    "fields": [
     {
      "name": "taxId",
@@ -749,7 +749,7 @@
     "want": 1,
     "got": 1
    },
-   "seconds": 0.032,
+   "seconds": 0.036,
    "fields": [
     {
      "name": "taxId",
@@ -821,7 +821,7 @@
     "want": 0,
     "got": null
    },
-   "seconds": 0.031,
+   "seconds": 0.036,
    "fields": []
   },
   {
@@ -836,7 +836,7 @@
     "want": 1,
     "got": 1
    },
-   "seconds": 0.029,
+   "seconds": 0.034,
    "fields": [
     {
      "name": "taxId",
@@ -894,7 +894,7 @@
     "want": 3,
     "got": 3
    },
-   "seconds": 0.8,
+   "seconds": 0.855,
    "fields": [
     {
      "name": "taxId",
@@ -952,7 +952,7 @@
     "want": 2,
     "got": 2
    },
-   "seconds": 0.58,
+   "seconds": 0.643,
    "fields": [
     {
      "name": "taxId",
@@ -1031,7 +1031,7 @@
     "want": 1,
     "got": 1
    },
-   "seconds": 0.553,
+   "seconds": 0.558,
    "fields": [
     {
      "name": "taxId",
@@ -1105,7 +1105,7 @@
     "want": 2,
     "got": 2
    },
-   "seconds": 0.56,
+   "seconds": 0.584,
    "fields": [
     {
      "name": "taxId",

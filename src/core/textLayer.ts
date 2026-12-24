@@ -4,15 +4,23 @@ import type { Word } from './types';
 
 /** PDF text rendering mode that draws nothing. */
 const INVISIBLE = 3;
+const PICTURES: number[] = [OPS.paintImageXObject, OPS.paintInlineImageXObject, OPS.paintImageMaskXObject];
+
+export interface TextLayer {
+  words: Word[];
+  /** The page paints a picture, which may hold text the words do not cover. */
+  hasPicture: boolean;
+}
 
 /**
- * Words from the PDF's own text layer. Returns nothing when the page uses invisible text, because then
+ * Words from the PDF's own text layer. Returns no words when the page uses invisible text, because then
  * the text may not be what a person sees. That page is read as a picture instead.
  */
-export async function textLayerWords(page: PDFPageProxy, pageNumber: number): Promise<Word[]> {
+export async function readTextLayer(page: PDFPageProxy, pageNumber: number): Promise<TextLayer> {
   const ops = await page.getOperatorList();
   const hidden = ops.fnArray.some((fn, i) => fn === OPS.setTextRenderingMode && ops.argsArray[i]?.[0] === INVISIBLE);
-  if (hidden) return [];
+  const hasPicture = ops.fnArray.some((fn) => PICTURES.includes(fn));
+  if (hidden) return { words: [], hasPicture };
 
   const viewport = page.getViewport({ scale: 1 });
   const content = await page.getTextContent();
@@ -37,7 +45,7 @@ export async function textLayerWords(page: PDFPageProxy, pageNumber: number): Pr
       });
     }
   }
-  return joinFragments(pieces);
+  return { words: joinFragments(pieces), hasPicture };
 }
 
 /** Some PDFs draw one word as several pieces. Pieces that touch on the same row are one word. */

@@ -375,7 +375,7 @@ function checkDocumentType(rows: Row[]) {
   const first = headings.find((s) => OTHER_DOCUMENT.test(s.text) || INVOICE_TITLE.test(s.text));
   const title = first && OTHER_DOCUMENT.exec(first.text)?.[1];
   if (title) throw new Refusal(/credit/i.test(title) ? 'creditNote' : 'notInvoice', title.toLowerCase());
-  if (!rows.some((r) => /invoice|\binv\b|\bbill\b/i.test(r.text))) throw new Refusal('notInvoice');
+  if (!rows.some((r) => /invoice|\binv\b|\bbill\b/i.test(r.text))) throw new Refusal('untitled');
 }
 
 const CURRENCIES: [RegExp, string][] = [

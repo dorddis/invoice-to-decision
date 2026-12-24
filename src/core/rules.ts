@@ -341,7 +341,7 @@ function checkOrder(c: Case): Check[] {
     return [{
       ...base,
       status: 'pass',
-      says: settled ? `${po!.id} was confirmed by ${settled.by}: ${settled.note}` : `${po!.id} is printed on the invoice and open for ${vendor.name}.`,
+      says: settled ? `${po!.id} was confirmed by ${settled.by}: ${settled.note}` : `${po!.id} is printed on the invoice, and it is an open PO for this vendor.`,
       compared: [{ label: 'PO', value: `${po!.id}, ${po!.title}` }, { label: 'buyer', value: po!.buyer }],
     }];
   }
@@ -389,7 +389,7 @@ function checkAmounts(c: Case): Check[] {
   const billed = invoice.fields.tax ? `${usd(net)} before tax` : `${usd(net)}, with no tax shown separately`;
   const agreed = answered(c, 'overBalance');
   const fits: Omit<Check, 'status' | 'says'> = { stage, rule: 'Fits in what is left on the PO', compared, fields: ['total'] };
-  if (over.lte(0)) checks.push({ ...fits, status: 'pass', says: `${billed}, fits in the ${usd(left)} left on ${po.id}.` });
+  if (over.lte(0)) checks.push({ ...fits, status: 'pass', says: `${billed}${invoice.fields.tax ? '' : ','} fits in the ${usd(left)} left on ${po.id}.` });
   else if (over.lte(allowed)) checks.push({ ...fits, status: 'pass', says: `${usd(over)} over what is left, which is inside the ${usd(allowed)} allowed for the whole PO.` });
   else if (agreed?.accepted && over.lte(agreed.accepted)) checks.push({ ...fits, status: 'pass', says: `${usd(over)} over, agreed by ${agreed.by}: ${agreed.note}` });
   else checks.push({ ...fits, status: 'stop', reason: 'overBalance', figure: plain(over), says: `Only ${usd(left)} is left on ${po.id}. This invoice is ${billed}. That is ${usd(over)} too much.` });

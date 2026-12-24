@@ -9,7 +9,7 @@ const RULES: [string, string, string][] = [
   ['It was not billed before', 'Compared with every approved invoice from the vendor by number, amount, PO, period and job.', 'The same amount alone is not a duplicate, or every monthly bill would stop. The same amount for the same job is, whatever the number says.'],
   ['There is a purchase order', 'A printed PO number must be open and belong to this vendor.', `Without a number, every open PO of the vendor is scored on evidence. One is suggested if it gets ${POLICY.poScoreNeeded} out of 100 and leads by ${POLICY.poScoreLead}. The buyer confirms it. It is never approved on a guess.`],
   ['There is money left on it', 'The amount before tax is compared with what is left after all earlier invoices, not with the PO total.', `All invoices on a PO together may go over by ${percent(POLICY.overPoShare)}, at most ${usd(POLICY.overPoCap)}. The allowance is spent once, so ten small overruns do not slip through.`],
-  ['The prices are as agreed', 'Each line is matched to a PO line.', `A unit price more than ${percent(POLICY.priceShare)} above the PO goes to the buyer, even when the total fits.`],
+  ['The prices are as agreed', 'Each line is matched to a PO line.', `A unit price more than ${percent(POLICY.priceShare)} above the PO goes to the buyer, even when the total fits. If no price can be read, a person compares it.`],
   ['The bank account is the one we paid last', 'Compared with the last paid invoice.', 'Any change stops the payment until someone calls the vendor on the number on file. Contact details on the invoice are not used, because a fraudster would print their own.'],
 ];
 

@@ -8,6 +8,7 @@ export type RefusalCode =
   | 'tooManyScans'
   | 'unreadable'
   | 'notInvoice'
+  | 'untitled'
   | 'creditNote'
   | 'failed';
 

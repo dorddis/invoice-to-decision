@@ -248,6 +248,7 @@ export const REFUSALS: Record<RefusalCode, { says: string; needs: string }> = {
   tooManyScans: { says: 'The PDF has more than 8 scanned pages.', needs: 'Send only the invoice pages. Nothing was decided from a part of the file.' },
   unreadable: { says: 'No readable text was found on the page.', needs: 'Ask for a clear copy, if possible the original PDF and not a photo.' },
   notInvoice: { says: 'This is not an invoice.', needs: 'File it where it belongs. If the vendor meant to bill us, ask for the invoice itself.' },
+  untitled: { says: 'Nowhere does the file say that it is an invoice.', needs: 'If the vendor meant to bill us, ask for a document marked "Invoice". Quotes and order forms can look like a bill.' },
   creditNote: { says: 'This is a credit note, not a bill.', needs: 'Book it against the vendor by hand. This process only handles invoices to pay.' },
   failed: { says: 'Something went wrong in this tool, so nothing was decided.', needs: 'Try the file again. If it fails twice, handle this invoice by hand.' },
 };

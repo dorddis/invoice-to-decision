@@ -103,7 +103,7 @@ export function Dashboard({ runs }: { runs: RunRecord[] }) {
             {shown.map((r) => (
               <tr key={r.run.id}>
                 <th scope="row">
-                  <a href={`#/run/${r.run.id}`}>{r.number || r.run.fileName}</a>
+                  <a href={`#/run/${r.run.id}`} className={r.number ? 'nowrap' : undefined}>{r.number || r.run.fileName}</a>
                 </th>
                 <td data-label="Vendor">{r.vendor || 'not known'}</td>
                 <td data-label="Total" className="num">
