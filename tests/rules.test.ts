@@ -56,6 +56,15 @@ describe('unit price, just below and above 1% over the PO', () => {
     ['150.00', 'approved'],
   ])('%s is %s', (price, want) => expect(result(tires(price, price))).toBe(want));
 
+  it('does not claim a price check it could not make', () => {
+    const unpriced = (amount: string) => {
+      const file = tires('168.00', amount);
+      return { ...file, lines: file.lines.map((l) => ({ ...l, quantity: null, unitPrice: null, amount })) };
+    };
+    expect(result(unpriced('672.00'))).toBe('approved');
+    expect(result(unpriced('700.00'))).toBe('priceUnread');
+  });
+
   it('stops a line that was never ordered', () => {
     const extra = invoice({ subtotal: '2300.00', total: '2475.02' }, { lines: [line('Kraft paper tape, 3 in roll', '100', '3.15', '315.00'), line('Rush handling', '1', '1985.00', '1985.00')] });
     expect(result(extra)).toBe('lineNotOnPo');
@@ -207,6 +216,7 @@ it('every reason to stop has an owner, a need and a draft', () => {
     overBalance: oneAmount(QUILLON, '2380.00'),
     lineNotOnPo: invoice({ subtotal: '50.00', tax: null, total: '50.00' }, { lines: [line('Rush handling', '1', '50.00', '50.00')] }),
     priceHigher: invoice({ subtotal: '100.00', tax: null, total: '100.00' }, { lines: [line('Kraft paper tape, 3 in roll', '20', '5.00', '100.00')] }),
+    priceUnread: invoice({ subtotal: '100.00', tax: null, total: '100.00' }, { lines: [{ ...line('Kraft paper tape, 3 in roll', '20', '5.00', '100.00'), quantity: null, unitPrice: null }] }),
   };
   cases.bankUnclear.fields.bankAccount!.sure = false;
   for (const reason of REASONS) {

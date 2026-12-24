@@ -28,6 +28,7 @@ export const REASONS = [
   'overBalance',
   'lineNotOnPo',
   'priceHigher',
+  'priceUnread',
 ] as const;
 export type Reason = (typeof REASONS)[number];
 
@@ -405,11 +406,17 @@ function checkLines(c: Case, po: PurchaseOrder): Check[] {
 
   const unknown: Line[] = [];
   const higher: { line: Line; agreed: string }[] = [];
+  const unpriced = new Map<string, Line[]>();
   for (const line of lines) {
     const match = poLineFor(line, po) ?? po.lines.find((p) => line.unitPrice && D(p.unitPrice).eq(line.unitPrice));
     if (!match) unknown.push(line);
     else if (line.unitPrice && D(line.unitPrice).gt(D(match.unitPrice).times(D(1).plus(POLICY.priceShare)))) higher.push({ line, agreed: match.unitPrice });
+    else if (!line.unitPrice) unpriced.set(match.unitPrice, [...(unpriced.get(match.unitPrice) ?? []), line]);
   }
+  // A vendor may split one agreed price over several lines, or print it with tax inside.
+  const taxInside = c.invoice.taxIncluded && unpriced.size === 1 ? (need(c, 'tax')?.value ?? 0) : 0;
+  const wholeUnits = (agreed: string, group: Line[]) => group.reduce((sum, l) => sum.plus(l.amount), D(0)).minus(taxInside).div(agreed).isInteger();
+  const unread = [...unpriced].flatMap(([agreed, group]) => (wholeUnits(agreed, group) ? [] : group.map((line) => ({ line, agreed }))));
   const checks: Check[] = [];
   const okLines = answered(c, 'lineNotOnPo');
   if (unknown.length) {
@@ -430,6 +437,17 @@ function checkLines(c: Case, po: PurchaseOrder): Check[] {
       okPrice?.accepted === plain(extra)
         ? { ...base, rule: 'Unit prices as agreed', status: 'pass', says: `Higher price agreed by ${okPrice.by}: ${okPrice.note}`, compared }
         : { ...base, rule: 'Unit prices as agreed', status: 'stop', reason: 'priceHigher', figure: plain(extra), says: `${higher.length === 1 ? 'One price is' : `${higher.length} prices are`} above ${po.id}. That adds ${usd(extra)}, even though the total still fits.`, compared },
+    );
+  }
+  const seen = answered(c, 'priceUnread');
+  if (unread.length) {
+    const names = list(unread.map((u) => `"${u.line.description}"`));
+    const sum = plain(unread.reduce((s, u) => s.plus(u.line.amount), D(0)));
+    const compared = unread.map((u) => ({ label: u.line.description, value: `${usd(u.line.amount)} billed, ${usd(u.agreed)} each agreed` }));
+    checks.push(
+      seen?.accepted === sum
+        ? { ...base, rule: 'Unit prices as agreed', status: 'pass', says: `Price of ${names} checked by ${seen.by}: ${seen.note}`, compared }
+        : { ...base, rule: 'Unit prices as agreed', status: 'stop', reason: 'priceUnread', figure: sum, says: `No unit price could be read for ${names}, and the amount is not a whole number of units at the agreed price.`, compared },
     );
   }
   if (!checks.length) checks.push({ ...base, rule: 'Lines and prices match the PO', status: 'pass', says: `${lines.length === 1 ? 'The line is' : `All ${lines.length} lines are`} on ${po.id}, at the agreed prices.`, compared: [] });

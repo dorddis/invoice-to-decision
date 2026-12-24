@@ -177,6 +177,13 @@ const GUIDES: Record<Reason, (f: Facts) => Guide> = {
     ask: `${f.vendorName} billed a higher price than your ${f.poId}. ${f.check.compared.map((c) => `${c.label}: ${c.value}`).join('. ')}. Did you agree to this?`,
     answer: { question: `Did ${f.poBuyer} agree to the higher price?`, button: 'Yes, the price is agreed' },
   }),
+  priceUnread: (f) => ({
+    audience: 'vendor',
+    who: 'AP clerk',
+    needs: `Read the price on the page and compare it with ${f.poId}. If it is not printed, ask the vendor.`,
+    ask: `We could not find a unit price on your invoice. ${f.check.compared.map((c) => `${c.label}: ${c.value}`).join('. ')}. Please send the quantity and the price per unit.`,
+    answer: { question: `Is the price the one agreed on ${f.poId}?`, button: 'Yes, the price is right' },
+  }),
 };
 
 const address = (name: string) => `${name.toLowerCase().replace(/\s+/g, '.')}@${buyer.emailDomain}`;

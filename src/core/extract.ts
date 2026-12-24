@@ -41,7 +41,7 @@ function toField(c: Candidate, sure = true): Field {
 type Reader = (words: Word[]) => { value: string; count: number } | null;
 
 const readNumber: Reader = (words) => {
-  const clean = (t: string) => t.replace(/^[#:.(]+|[.,;:)]+$/g, '');
+  const clean = (t: string) => t.replace(/^[#:.('"]+|[.,;:)]+$/g, '');
   const first = clean(words[0]?.text ?? '');
   if (!first || words[0]!.text.endsWith(':')) return null;
   if (parseDate(words.slice(0, 3).map((w) => w.text).join(' '))) return null;
