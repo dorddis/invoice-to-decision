@@ -1,0 +1,743 @@
+{
+ "summary": {
+  "fieldsRight": "67 of 76",
+  "wrongWithoutWarning": "0 of 76",
+  "decisionRight": "11 of 12",
+  "reasonRight": "11 of 12",
+  "wrongApprovals": 0,
+  "secondsText": {
+   "runs": 9,
+   "median": 0.037,
+   "worst": 0.092
+  },
+  "secondsScan": {
+   "runs": 3,
+   "median": 0.558,
+   "worst": 0.696
+  }
+ },
+ "results": [
+  {
+   "file": "quillon-forklift.pdf",
+   "source": "text",
+   "expect": "approved",
+   "got": "approved",
+   "otherReasons": [],
+   "outcomeRight": true,
+   "wrongApproval": false,
+   "lines": {
+    "want": 3,
+    "got": 3
+   },
+   "seconds": 0.092,
+   "fields": [
+    {
+     "name": "taxId",
+     "want": "00-4058812",
+     "got": "00-4058812",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "invoiceNumber",
+     "want": "QIS-30760",
+     "got": "QIS-30760",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "invoiceDate",
+     "want": "2026-12-21",
+     "got": "2026-12-21",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "poNumber",
+     "want": "PO-20442",
+     "got": "PO-20442",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "subtotal",
+     "want": "1247.00",
+     "got": null,
+     "right": false,
+     "silent": false
+    },
+    {
+     "name": "tax",
+     "want": "90.41",
+     "got": "90.41",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "total",
+     "want": "1337.41",
+     "got": "1337.41",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "bankAccount",
+     "want": "0000671150",
+     "got": "0000671150",
+     "right": true,
+     "silent": false
+    }
+   ]
+  },
+  {
+   "file": "ostrander-old-balance.pdf",
+   "source": "text",
+   "expect": "sumsWrong",
+   "got": "sumsWrong",
+   "otherReasons": [],
+   "outcomeRight": true,
+   "wrongApproval": false,
+   "lines": {
+    "want": 1,
+    "got": 1
+   },
+   "seconds": 0.037,
+   "fields": [
+    {
+     "name": "taxId",
+     "want": "00-9471206",
+     "got": "00-9471206",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "invoiceNumber",
+     "want": "OPC-2318",
+     "got": "OPC-2318",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "invoiceDate",
+     "want": "2026-12-22",
+     "got": "2026-12-22",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "poNumber",
+     "want": "PO-20405",
+     "got": "PO-20405",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "tax",
+     "want": "46.40",
+     "got": "46.40",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "total",
+     "want": "1372.80",
+     "got": "1372.80",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "bankAccount",
+     "want": "0000319085",
+     "got": "0000319085",
+     "right": true,
+     "silent": false
+    }
+   ]
+  },
+  {
+   "file": "marlowe-labels.pdf",
+   "source": "text",
+   "expect": "priceHigher",
+   "got": "refused",
+   "otherReasons": [],
+   "outcomeRight": false,
+   "wrongApproval": false,
+   "lines": {
+    "want": 1,
+    "got": null
+   },
+   "seconds": 0.03,
+   "fields": [
+    {
+     "name": "taxId",
+     "want": "00-5127349",
+     "got": null,
+     "right": false,
+     "silent": false
+    },
+    {
+     "name": "invoiceNumber",
+     "want": "MPH-4490",
+     "got": null,
+     "right": false,
+     "silent": false
+    },
+    {
+     "name": "invoiceDate",
+     "want": "2026-12-19",
+     "got": null,
+     "right": false,
+     "silent": false
+    },
+    {
+     "name": "poNumber",
+     "want": "PO-20402",
+     "got": null,
+     "right": false,
+     "silent": false
+    },
+    {
+     "name": "subtotal",
+     "want": "1550.00",
+     "got": null,
+     "right": false,
+     "silent": false
+    },
+    {
+     "name": "tax",
+     "want": "112.38",
+     "got": null,
+     "right": false,
+     "silent": false
+    },
+    {
+     "name": "total",
+     "want": "1662.38",
+     "got": null,
+     "right": false,
+     "silent": false
+    },
+    {
+     "name": "bankAccount",
+     "want": "0000903318",
+     "got": null,
+     "right": false,
+     "silent": false
+    }
+   ]
+  },
+  {
+   "file": "tessaly-credit.pdf",
+   "source": "text",
+   "expect": "refused",
+   "got": "refused",
+   "otherReasons": [],
+   "outcomeRight": true,
+   "wrongApproval": false,
+   "lines": {
+    "want": 0,
+    "got": null
+   },
+   "seconds": 0.03,
+   "fields": []
+  },
+  {
+   "file": "brightwell-packing-slip.pdf",
+   "source": "text",
+   "expect": "refused",
+   "got": "refused",
+   "otherReasons": [],
+   "outcomeRight": true,
+   "wrongApproval": false,
+   "lines": {
+    "want": 0,
+    "got": null
+   },
+   "seconds": 0.04,
+   "fields": []
+  },
+  {
+   "file": "havisham-january-rental.pdf",
+   "source": "text",
+   "expect": "approved",
+   "got": "approved",
+   "otherReasons": [],
+   "outcomeRight": true,
+   "wrongApproval": false,
+   "lines": {
+    "want": 1,
+    "got": 1
+   },
+   "seconds": 0.034,
+   "fields": [
+    {
+     "name": "taxId",
+     "want": "00-8315577",
+     "got": "00-8315577",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "invoiceNumber",
+     "want": "HUL-12044",
+     "got": "HUL-12044",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "invoiceDate",
+     "want": "2027-01-04",
+     "got": "2027-01-04",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "poNumber",
+     "want": "PO-20399",
+     "got": "PO-20399",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "subtotal",
+     "want": "990.00",
+     "got": "990.00",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "tax",
+     "want": "71.78",
+     "got": "71.78",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "total",
+     "want": "1061.78",
+     "got": "1061.78",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "bankAccount",
+     "want": "0000762493",
+     "got": "0000762493",
+     "right": true,
+     "silent": false
+    }
+   ]
+  },
+  {
+   "file": "odette-canada.pdf",
+   "source": "text",
+   "expect": "currency",
+   "got": "currency",
+   "otherReasons": [],
+   "outcomeRight": true,
+   "wrongApproval": false,
+   "lines": {
+    "want": 1,
+    "got": 1
+   },
+   "seconds": 0.034,
+   "fields": [
+    {
+     "name": "taxId",
+     "want": "00-6640915",
+     "got": "00-6640915",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "invoiceNumber",
+     "want": "OR-7802",
+     "got": "OR-7802",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "invoiceDate",
+     "want": "2026-12-21",
+     "got": "2026-12-21",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "poNumber",
+     "want": "PO-20436",
+     "got": "PO-20436",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "tax",
+     "want": null,
+     "got": null,
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "total",
+     "want": "940.00",
+     "got": "940.00",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "bankAccount",
+     "want": "0000138864",
+     "got": "0000138864",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "workRef",
+     "want": "WO-5561",
+     "got": "WO-5561",
+     "right": true,
+     "silent": false
+    }
+   ]
+  },
+  {
+   "file": "kestrel-licence.pdf",
+   "source": "text",
+   "expect": "vendorInactive",
+   "got": "vendorInactive",
+   "otherReasons": [],
+   "outcomeRight": true,
+   "wrongApproval": false,
+   "lines": {
+    "want": 1,
+    "got": 1
+   },
+   "seconds": 0.039,
+   "fields": [
+    {
+     "name": "taxId",
+     "want": "00-1052934",
+     "got": "00-1052934",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "invoiceNumber",
+     "want": "KDS-2207",
+     "got": "KDS-2207",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "invoiceDate",
+     "want": "2026-12-20",
+     "got": "2026-12-20",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "poNumber",
+     "want": null,
+     "got": null,
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "tax",
+     "want": null,
+     "got": null,
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "total",
+     "want": "2400.00",
+     "got": "2400.00",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "bankAccount",
+     "want": "0000846671",
+     "got": "0000846671",
+     "right": true,
+     "silent": false
+    }
+   ]
+  },
+  {
+   "file": "brightwell-wrong-sum.pdf",
+   "source": "text",
+   "expect": "sumsWrong",
+   "got": "sumsWrong",
+   "otherReasons": [],
+   "outcomeRight": true,
+   "wrongApproval": false,
+   "lines": {
+    "want": 2,
+    "got": 2
+   },
+   "seconds": 0.042,
+   "fields": [
+    {
+     "name": "taxId",
+     "want": "00-1840221",
+     "got": "00-1840221",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "invoiceNumber",
+     "want": "BP-88271",
+     "got": "BP-88271",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "invoiceDate",
+     "want": "2026-12-21",
+     "got": "2026-12-21",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "poNumber",
+     "want": "PO-20417",
+     "got": "PO-20417",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "subtotal",
+     "want": "567.00",
+     "got": "567.00",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "tax",
+     "want": "41.11",
+     "got": "41.11",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "total",
+     "want": "680.11",
+     "got": "680.11",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "bankAccount",
+     "want": "0000417722",
+     "got": "0000417722",
+     "right": true,
+     "silent": false
+    }
+   ]
+  },
+  {
+   "file": "carrow-january-scan.pdf",
+   "source": "scan",
+   "expect": "approved",
+   "got": "approved",
+   "otherReasons": [],
+   "outcomeRight": true,
+   "wrongApproval": false,
+   "lines": {
+    "want": 1,
+    "got": 1
+   },
+   "seconds": 0.696,
+   "fields": [
+    {
+     "name": "taxId",
+     "want": "00-2716054",
+     "got": "00-2716054",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "invoiceNumber",
+     "want": "CF-2027-01",
+     "got": "CF-2027-01",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "invoiceDate",
+     "want": "2027-01-31",
+     "got": "2027-01-31",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "poNumber",
+     "want": "PO-20388",
+     "got": "PO-20388",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "tax",
+     "want": "105.13",
+     "got": "105.13",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "total",
+     "want": "1555.13",
+     "got": "1555.13",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "bankAccount",
+     "want": "0000885310",
+     "got": "0000885310",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "period",
+     "want": "2027-01",
+     "got": "2027-01",
+     "right": true,
+     "silent": false
+    }
+   ]
+  },
+  {
+   "file": "pemberton-copy-scan.pdf",
+   "source": "scan",
+   "expect": "alreadyPaid",
+   "got": "alreadyPaid",
+   "otherReasons": [],
+   "outcomeRight": true,
+   "wrongApproval": false,
+   "lines": {
+    "want": 1,
+    "got": 1
+   },
+   "seconds": 0.558,
+   "fields": [
+    {
+     "name": "taxId",
+     "want": "00-7203368",
+     "got": "00-7203368",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "invoiceNumber",
+     "want": "PLS-6602",
+     "got": "PLS-6602",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "invoiceDate",
+     "want": "2026-12-01",
+     "got": "2026-12-01",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "poNumber",
+     "want": "PO-20421",
+     "got": "PO-20421",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "tax",
+     "want": null,
+     "got": null,
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "total",
+     "want": "936.00",
+     "got": "936.00",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "bankAccount",
+     "want": "0000554027",
+     "got": "0000554027",
+     "right": true,
+     "silent": false
+    }
+   ]
+  },
+  {
+   "file": "tessaly-new-bank-scan.pdf",
+   "source": "scan",
+   "expect": "bankChanged",
+   "got": "bankChanged",
+   "otherReasons": [],
+   "outcomeRight": true,
+   "wrongApproval": false,
+   "lines": {
+    "want": 1,
+    "got": 1
+   },
+   "seconds": 0.552,
+   "fields": [
+    {
+     "name": "taxId",
+     "want": "00-3391780",
+     "got": "00-3391780",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "invoiceNumber",
+     "want": "TFL-1230",
+     "got": "TFL-1230",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "invoiceDate",
+     "want": "2026-12-22",
+     "got": "2026-12-22",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "poNumber",
+     "want": "PO-20446",
+     "got": "PO-20446",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "tax",
+     "want": null,
+     "got": null,
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "total",
+     "want": "1836.00",
+     "got": "1836.00",
+     "right": true,
+     "silent": false
+    },
+    {
+     "name": "bankAccount",
+     "want": "0000554120",
+     "got": "0000554120",
+     "right": true,
+     "silent": false
+    }
+   ]
+  }
+ ]
+}

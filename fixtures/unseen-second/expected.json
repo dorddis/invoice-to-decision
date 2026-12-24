@@ -1,0 +1,196 @@
+[
+ {
+  "file": "quillon-forklift.pdf",
+  "expect": "approved",
+  "truth": {
+   "source": "text",
+   "lines": 3,
+   "fields": {
+    "taxId": "00-4058812",
+    "invoiceNumber": "QIS-30760",
+    "invoiceDate": "2026-12-21",
+    "poNumber": "PO-20442",
+    "subtotal": "1247.00",
+    "tax": "90.41",
+    "total": "1337.41",
+    "bankAccount": "0000671150"
+   }
+  }
+ },
+ {
+  "file": "ostrander-old-balance.pdf",
+  "expect": "sumsWrong",
+  "truth": {
+   "source": "text",
+   "lines": 1,
+   "fields": {
+    "taxId": "00-9471206",
+    "invoiceNumber": "OPC-2318",
+    "invoiceDate": "2026-12-22",
+    "poNumber": "PO-20405",
+    "tax": "46.40",
+    "total": "1372.80",
+    "bankAccount": "0000319085"
+   }
+  }
+ },
+ {
+  "file": "marlowe-labels.pdf",
+  "expect": "priceHigher",
+  "truth": {
+   "source": "text",
+   "lines": 1,
+   "fields": {
+    "taxId": "00-5127349",
+    "invoiceNumber": "MPH-4490",
+    "invoiceDate": "2026-12-19",
+    "poNumber": "PO-20402",
+    "subtotal": "1550.00",
+    "tax": "112.38",
+    "total": "1662.38",
+    "bankAccount": "0000903318"
+   }
+  }
+ },
+ {
+  "file": "tessaly-credit.pdf",
+  "expect": "refused",
+  "truth": {
+   "source": "text",
+   "lines": 0,
+   "fields": {}
+  }
+ },
+ {
+  "file": "brightwell-packing-slip.pdf",
+  "expect": "refused",
+  "truth": {
+   "source": "text",
+   "lines": 0,
+   "fields": {}
+  }
+ },
+ {
+  "file": "havisham-january-rental.pdf",
+  "expect": "approved",
+  "truth": {
+   "source": "text",
+   "lines": 1,
+   "fields": {
+    "taxId": "00-8315577",
+    "invoiceNumber": "HUL-12044",
+    "invoiceDate": "2027-01-04",
+    "poNumber": "PO-20399",
+    "subtotal": "990.00",
+    "tax": "71.78",
+    "total": "1061.78",
+    "bankAccount": "0000762493"
+   }
+  }
+ },
+ {
+  "file": "odette-canada.pdf",
+  "expect": "currency",
+  "truth": {
+   "source": "text",
+   "lines": 1,
+   "fields": {
+    "taxId": "00-6640915",
+    "invoiceNumber": "OR-7802",
+    "invoiceDate": "2026-12-21",
+    "poNumber": "PO-20436",
+    "tax": null,
+    "total": "940.00",
+    "bankAccount": "0000138864",
+    "workRef": "WO-5561"
+   }
+  }
+ },
+ {
+  "file": "kestrel-licence.pdf",
+  "expect": "vendorInactive",
+  "truth": {
+   "source": "text",
+   "lines": 1,
+   "fields": {
+    "taxId": "00-1052934",
+    "invoiceNumber": "KDS-2207",
+    "invoiceDate": "2026-12-20",
+    "poNumber": null,
+    "tax": null,
+    "total": "2400.00",
+    "bankAccount": "0000846671"
+   }
+  }
+ },
+ {
+  "file": "brightwell-wrong-sum.pdf",
+  "expect": "sumsWrong",
+  "truth": {
+   "source": "text",
+   "lines": 2,
+   "fields": {
+    "taxId": "00-1840221",
+    "invoiceNumber": "BP-88271",
+    "invoiceDate": "2026-12-21",
+    "poNumber": "PO-20417",
+    "subtotal": "567.00",
+    "tax": "41.11",
+    "total": "680.11",
+    "bankAccount": "0000417722"
+   }
+  }
+ },
+ {
+  "file": "carrow-january-scan.pdf",
+  "expect": "approved",
+  "truth": {
+   "source": "scan",
+   "lines": 1,
+   "fields": {
+    "taxId": "00-2716054",
+    "invoiceNumber": "CF-2027-01",
+    "invoiceDate": "2027-01-31",
+    "poNumber": "PO-20388",
+    "tax": "105.13",
+    "total": "1555.13",
+    "bankAccount": "0000885310",
+    "period": "2027-01"
+   }
+  }
+ },
+ {
+  "file": "pemberton-copy-scan.pdf",
+  "expect": "alreadyPaid",
+  "truth": {
+   "source": "scan",
+   "lines": 1,
+   "fields": {
+    "taxId": "00-7203368",
+    "invoiceNumber": "PLS-6602",
+    "invoiceDate": "2026-12-01",
+    "poNumber": "PO-20421",
+    "tax": null,
+    "total": "936.00",
+    "bankAccount": "0000554027"
+   }
+  }
+ },
+ {
+  "file": "tessaly-new-bank-scan.pdf",
+  "expect": "bankChanged",
+  "truth": {
+   "source": "scan",
+   "lines": 1,
+   "fields": {
+    "taxId": "00-3391780",
+    "invoiceNumber": "TFL-1230",
+    "invoiceDate": "2026-12-22",
+    "poNumber": "PO-20446",
+    "tax": null,
+    "total": "1836.00",
+    "bankAccount": "0000554120"
+   }
+  }
+ }
+]
