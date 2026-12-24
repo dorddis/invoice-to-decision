@@ -2,6 +2,8 @@
 
 Upload a vendor invoice as a PDF. The app reads it, checks it against your purchase orders and past invoices, and gives one answer: pay it, hold it, or do not pay it. It shows the reason, the numbers behind it, and who has to act next.
 
+**Open it: https://dorddis.github.io/invoice-to-decision/**
+
 It is a working demo for a made-up company, Harrow Lane Foods. All vendors, people and bank details are invented.
 
 ## The problem

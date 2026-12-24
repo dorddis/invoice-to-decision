@@ -9,7 +9,7 @@ import type { Page, Word } from './types';
 
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 
-const ENGINES = '/engines';
+const ENGINES = `${import.meta.env.BASE_URL}engines`;
 /** Pixels per PDF point for OCR. 3 is 216 dpi. */
 const OCR_SCALE = 3;
 /** A page that shows a picture and has fewer words than this in its text layer is a scan. */

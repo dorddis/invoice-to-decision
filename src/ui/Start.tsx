@@ -85,7 +85,7 @@ function SampleList({ samples, runs, onSample }: { samples: Sample[]; runs: RunR
                 </p>
               )}
             </div>
-            <a href={`/samples/${sample.file}`} target="_blank" rel="noreferrer">
+            <a href={`${import.meta.env.BASE_URL}samples/${sample.file}`} target="_blank" rel="noreferrer">
               Open PDF
             </a>
             <button type="button" className="quiet" onClick={() => onSample(sample)} aria-label={`Run ${sample.title}`}>

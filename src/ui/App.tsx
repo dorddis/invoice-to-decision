@@ -93,7 +93,7 @@ export function App() {
     }
   }
 
-  const runSample = (sample: Sample) => start(sample.file, async () => (await fetch(`/samples/${sample.file}`)).arrayBuffer());
+  const runSample = (sample: Sample) => start(sample.file, async () => (await fetch(`${import.meta.env.BASE_URL}samples/${sample.file}`)).arrayBuffer());
 
   async function answer(runId: number, value: Answer) {
     await saveAnswer(runId, value);
